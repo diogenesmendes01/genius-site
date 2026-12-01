@@ -391,7 +391,7 @@
   const BADGES =
     '<div class="badges"><span>Clases 100% online y en vivo</span><span>Profesores brasileños nativos</span><span>Profesores certificados</span><span>Certificado al terminar cada nivel</span></div>';
   const asesor =
-    '<div class="note"><b>¿Quieres conocer los valores?</b> Toca el botón verde y escríbenos por WhatsApp: tu asesor te ayuda con los precios y con la mejor opción para ti.</div>';
+    '<div class="note"><b>¿Quieres conocer los valores?</b> Toca el botón dorado y escríbenos por WhatsApp: tu asesor te ayuda con los precios y con la mejor opción para ti.</div>';
   function go(route) {
     const next = '#' + (route || 'inicio');
     if (location.hash === next) render(true);
@@ -731,7 +731,7 @@
       t: 'Português Básico para Estrangeiros',
       s: 'Libro principal en todos los niveles',
       tag: 'A1 – C2',
-      c: '#0B1F3A',
+      c: 'var(--navy)',
       p: 'El libro base del curso, del A1 al C2. Cada nivel está dividido clase por clase, con objetivos claros, ejercicios y tareas para practicar en casa.',
       li: [
         'Se usa en todas las clases y modalidades',
@@ -747,7 +747,7 @@
       t: 'Português Empresarial',
       s: 'Portugués para el trabajo',
       tag: 'C1 – C2',
-      c: '#8A6A1F',
+      c: 'var(--band)',
       p: 'Material para usar el portugués en el entorno laboral. Se trabaja en C1 y C2, y en la Intensiva tiene un mes extra dedicado.',
       li: [
         'Reuniones y entrevistas de trabajo',
@@ -764,7 +764,7 @@
       t: 'Plataforma de estudio personal',
       s: 'Estudia a tu ritmo con textos y ejercicios',
       tag: 'Online',
-      c: '#16335F',
+      c: 'var(--navy)',
       p: 'Una plataforma creada por Genius para estudiar entre clases, organizada por niveles del A1 al C2.',
       li: [
         'Temas por nivel y por categoría',
@@ -785,7 +785,7 @@
       t: 'Plataforma del alumno',
       s: 'Notas, tareas y materiales en Q10',
       tag: 'Q10',
-      c: '#4B5D80',
+      c: 'var(--band)',
       p: 'Tu espacio de alumno en Q10, con toda la información de tu grupo en un solo lugar.',
       li: ['Notas y evaluaciones', 'Tareas y asistencia', 'Materiales de tu grupo, clase por clase'],
       media: [
@@ -801,7 +801,7 @@
       t: 'E-books',
       s: 'Viajar, trabajo y Celpe-Bras',
       tag: 'PDF',
-      c: '#0F5C4A',
+      c: 'var(--navy)',
       p: 'Packs en PDF creados por Genius para practicar situaciones concretas, con pronunciación, audio y ejercicios.',
       li: [
         'Pack 1 · Portugués para viajar a Brasil (A1): más de 130 frases, audio, mini-diálogos y falsos amigos',
@@ -819,7 +819,7 @@
       t: 'Biblioteca digital',
       s: 'Cuentos, cómics, literatura y más en PDF',
       tag: 'PDF',
-      c: '#7A2E3A',
+      c: 'var(--band)',
       p: 'Una biblioteca en PDF para leer portugués real: cuentos, cómics brasileños, revistas, literatura y material de apoyo. Estos son algunos de los archivos que encuentras:',
       li: [],
       media: [],
