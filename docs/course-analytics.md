@@ -8,11 +8,11 @@ O contêiner usa a camada de dados existente e a tag recebe uma configuração c
 | --- | --- |
 | `page_view` | Um carregamento de uma das cinco páginas públicas. |
 | `course_details_click` | Clique que abre o guia a partir da home ou de outra página pública. |
-| `guide_screen_view` | Abertura de uma etapa do guia, inclusive a primeira. |
+| `guide_screen_view` | Abertura de uma etapa do guia, inclusive a primeira. Usa a tela exibida após a navegação e evita duplicatas ao trocar o fuso ou reabrir a mesma etapa por outro endereço. |
 | `whatsapp_click` | Clique para abrir o WhatsApp da escola. |
 | `enrollment_click` | Clique em um link para a página de matrícula, quando disponível. |
-| `guide_level_select` | Seleção de um dos níveis A1 a C2 por link no guia. |
-| `guide_material_open` | Abertura de um material do guia. |
+| `guide_level_select` | Escolha de um dos níveis A1 a C2 pelos botões do guia. |
+| `guide_material_open` | Abertura de um material pela capa na estante do guia. |
 | `guide_video_play` | Reprodução ou retomada de um depoimento. |
 
 Para segmentar os relatórios, registre dimensões personalizadas de escopo **Evento** para `course_page`, `course_mode`, `guide_screen`, `course_level` e `material_id`. O parâmetro `video_number` identifica o depoimento quando informado. O clique no WhatsApp mede a saída para o aplicativo. Mensagens, inscrições confirmadas e pagamentos dependem dos respectivos sistemas.

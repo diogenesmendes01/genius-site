@@ -4,78 +4,126 @@ import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(join(__dirname, '../public/detalles-del-curso.js'), 'utf8');
 
-function openGuide() {
-  const options = [
-    { value: 'America/Costa_Rica', textContent: 'Costa Rica' },
-    { value: 'America/Sao_Paulo', textContent: 'Brasil' },
-  ];
-  const select = { options, value: options[0].value };
-  const secondSelect = { ...select };
-  const row = { dataset: { days: '2', start: '19:00' }, textContent: '' };
-  const views = [{ id: 'regular', hidden: false }, { id: 'elige-nivel', hidden: false }];
-  const main = { focus: jest.fn(), scrollIntoView: jest.fn() };
-  const homeHeading = { focus: jest.fn(), scrollIntoView: jest.fn() };
+it('opens the first step of the guide from each catalog card and keeps its direct contact action', () => {
+  const home = readFileSync(join(__dirname, '../public/index.html'), 'utf8');
+  const cards = [...home.matchAll(/<div\b[^>]*\bdata-course-mode="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)];
+  expect(cards.map(card => card[1]).sort()).toEqual(['intensiva', 'particulares', 'regular', 'semi-intensiva', 'super-intensiva']);
+  for (const [, , actions] of cards) {
+    const links = [...actions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => new URL(match[1], 'https://www.geniusidiomas.com/'));
+    expect(links.map(link => link.origin + link.pathname + link.hash)).toEqual([
+      'https://www.geniusidiomas.com/detalles-del-curso.html',
+      'https://wa.me/50671784096',
+    ]);
+  }
+});
+
+function openGuide(initialHash: string, saved: Record<string, string> = {}) {
+  const focusable = () => ({ focus: jest.fn(), scrollIntoView: jest.fn() });
+  const main = focusable();
+  const view = { innerHTML: '', dataset: { guideScreen: '', courseMode: '' }, querySelector: focusable };
+  const elements: Record<string, unknown> = { main, view, hwa: {}, wal: {} };
   const handlers: Record<string, (event: any) => void> = {};
-  const windowHandlers: Record<string, () => void> = {};
-  const elements: Record<string, unknown[]> = {
-    'select[name="zona"]': [select, secondSelect],
-    '[data-days][data-start]': [row],
-    '[data-guide-view]': views,
-  };
-  const location = { hash: '#regular' };
-  const document = {
-    querySelectorAll: (selector: string) => elements[selector] ?? [],
-    querySelector: () => null,
-    getElementById: (id: string) => {
-      if (id === 'main') return main;
-      if (id === 'title-elige-nivel') return homeHeading;
-      return null;
+  let hash = initialHash;
+  const location = {
+    get hash() { return hash; },
+    set hash(next: string) {
+      if (hash === next) return;
+      hash = next;
+      handlers.hashchange({});
     },
-    addEventListener: (event: string, fn: (event: any) => void) => { handlers[event] = fn; },
-    body: { classList: { toggle: jest.fn() } },
   };
-  const localStorage = {
-    getItem: (key: string) => key.endsWith('.zone') ? 'America/Costa_Rica' : null,
-    setItem: jest.fn(),
-  };
-  const window = {
-    addEventListener: (event: string, fn: () => void) => { windowHandlers[event] = fn; },
-  };
-  runInNewContext(script, { document, location, localStorage, window });
-  return { select, secondSelect, row, handlers, localStorage, main, views, location, homeHeading, windowHandlers };
+  function listen(name: string, callback: (event: any) => void) { handlers[name] = callback; }
+  const document = { getElementById: (id: string) => elements[id], addEventListener: listen };
+  const store = new Map(Object.entries({ 'genius.guide.zone': 'America/Costa_Rica', ...saved }));
+  const localStorage = { getItem: (key: string) => store.get(key), setItem: (key: string, value: string) => store.set(key, value) };
+  const window = { addEventListener: listen, dispatchEvent: jest.fn(), scrollTo: jest.fn(), scrollY: 0, innerWidth: 1024 };
+  runInNewContext(script, { document, window, Event, location, localStorage });
+
+  function click(data: string, value: string) {
+    expect(view.innerHTML).toContain('data-' + data + '="' + value + '"');
+    const property = data.replace(/-([a-z])/g, (_, char: string) => char.toUpperCase());
+    const button = { dataset: { [property]: value } };
+    handlers.click({ target: { closest: (selector: string) => selector === '#view button' ? button : null } });
+  }
+  function changeZone(value: string) {
+    expect(view.innerHTML).toContain('class="ctry-s"');
+    handlers.change({ target: { value, matches: (selector: string) => selector === '.ctry-s' } });
+  }
+  return { click, changeZone, view, main, location, handlers, store };
 }
 
-it('converts the selected weekly slot to Brazil time and synchronizes the other selector', () => {
-  const { select, secondSelect, row, handlers, localStorage } = openGuide();
-  expect(row.textContent).toBe('Martes · 19:00 – 21:00');
-  select.value = 'America/Sao_Paulo';
-  handlers.change({ target: select });
-  expect(row.textContent).toBe('Martes · 22:00 – 00:00 (día siguiente)');
-  expect(secondSelect.value).toBe(select.value);
-  expect(localStorage.setItem).toHaveBeenCalledWith('genius.guide.zone', select.value);
+it('shows both regular groups in local time and carries the country across screens', () => {
+  const { view, store, changeZone, location } = openGuide('#regular');
+  expect(view.innerHTML).toContain('7:00 PM – 9:00 PM');
+  changeZone('America/Sao_Paulo');
+  expect(view.innerHTML).toContain('10:00 PM – 12:00 AM (día siguiente)');
+  expect(store.get('genius.guide.zone')).toBe('America/Sao_Paulo');
+  location.hash = '#g-regular';
+  expect(view.dataset.guideScreen).toBe('grupos-regular');
+  expect(view.innerHTML).toContain('11:00 AM – 1:00 PM');
+  expect(view.innerHTML).toContain('10:00 PM – 12:00 AM (día siguiente)');
+  expect(view.innerHTML).toContain('value="America/Sao_Paulo" selected');
 });
 
-it('returns to the guide entry when following the Inicio link', () => {
-  const { handlers, windowHandlers, views, location, homeHeading } = openGuide();
-  const event = { preventDefault: jest.fn(), target: { closest: () => null } };
-  handlers.click(event);
-  expect(event.preventDefault).not.toHaveBeenCalled();
-  location.hash = '#inicio';
-  windowHandlers.hashchange();
-  expect(views.map(view => view.hidden)).toEqual([true, false]);
-  expect(homeHeading.focus).toHaveBeenCalled();
+it('asks for a level on a direct study link and keeps it after returning from a mode', () => {
+  const { click, view, location, store } = openGuide('#estudiar');
+  expect(view.dataset.guideScreen).toBe('inicio');
+  click('pick-level', 'B2');
+  expect(view.dataset.guideScreen).toBe('estudiar');
+  expect(store.get('genius.guide.level')).toBe('B2');
+  click('route', 'm-semi');
+  expect(view.dataset.courseMode).toBe('semi-intensiva');
+  expect(view.innerHTML).toContain('B2 completo:');
+  expect(view.innerHTML).not.toContain('A1 completo:');
+  location.hash = '#estudiar';
+  expect(view.innerHTML).toContain('Tu nivel: <b>B2');
+  click('route', 'inicio');
+  expect(view.innerHTML).toContain('aria-pressed="true" data-pick-level="B2"');
 });
 
-it('skips site navigation without replacing the selected guide screen', () => {
-  const { handlers, main, location, views } = openGuide();
-  const event = {
-    preventDefault: jest.fn(),
-    target: { closest: (selector: string) => selector === '.skip-link[href="#main"]' },
-  };
+it('keeps the same mode and group on original and public deep links', () => {
+  const { view, location } = openGuide('#m-super');
+  const course = view.innerHTML;
+  location.hash = '#super-intensiva';
+  expect(view.innerHTML).toBe(course);
+  location.hash = '#grupos-super-intensiva';
+  const groups = view.innerHTML;
+  expect(view.dataset.guideScreen).toBe('grupos-super-intensiva');
+  location.hash = '#g-super';
+  expect(view.innerHTML).toBe(groups);
+});
+
+it('opens, switches, and closes the original book shelf', () => {
+  const { click, view } = openGuide('#incluye');
+  expect(view.innerHTML).not.toContain('class="bpanel"');
+  click('material', 'pl');
+  expect(view.innerHTML).toContain('class="bpanel" data-book="pl"');
+  expect(view.innerHTML).toContain('/assets/guia/pl4.jpg');
+  click('material', 'bio');
+  expect(view.innerHTML).not.toContain('/assets/guia/pl4.jpg');
+  expect(view.innerHTML).toContain('Livro do Desassossego');
+  click('close-material', 'bio');
+  expect(view.innerHTML).not.toContain('class="bpanel"');
+  expect(view.innerHTML).toContain('class="shelf"');
+});
+
+it('focuses main without changing course when the skip link is activated', () => {
+  const { main, view, location, handlers } = openGuide('#regular');
+  const event = { preventDefault: jest.fn(), target: { closest: (selector: string) => selector === '.skip-link[href="#main"]' } };
   handlers.click(event);
   expect(event.preventDefault).toHaveBeenCalled();
   expect(main.focus).toHaveBeenCalled();
   expect(main.scrollIntoView).toHaveBeenCalled();
   expect(location.hash).toBe('#regular');
-  expect(views[0].hidden).toBe(false);
+  expect(view.dataset.guideScreen).toBe('regular');
+});
+
+it('ignores malformed hashes and unrecognized saved selections', () => {
+  const { view, location } = openGuide('#%zz', {'genius.guide.zone':'<script>', 'genius.guide.level':'<script>'});
+  expect(view.dataset.guideScreen).toBe('inicio');
+  location.hash = '#estudiar';
+  expect(view.dataset.guideScreen).toBe('inicio');
+  location.hash = '#m-regular';
+  expect(view.innerHTML).not.toContain('<script>');
+  expect(view.dataset.guideScreen).toBe('regular');
 });

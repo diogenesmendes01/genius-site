@@ -23,7 +23,7 @@
   window.geniusCourseMeasurement = true;
 
   const modes = ['regular', 'semi-intensiva', 'intensiva', 'super-intensiva', 'particulares'];
-  const screens = ['inicio', 'elige-nivel', 'nivel', 'estudiar', 'programa', 'incluye', 'opiniones', ...modes,
+  const screens = ['inicio', 'nivel', 'estudiar', 'incluye', 'opiniones', 'programa', ...modes,
     ...modes.slice(0, 4).map(mode => 'grupos-' + mode)];
   const safePage = 'https://www.geniusidiomas.com' + (page === 'home' ? '/' : pathname);
   let referrer = '';
@@ -53,8 +53,9 @@
   }
   const allowedMode = value => modes.includes(value) ? value : undefined;
   const currentScreen = () => {
-    const hash = window.location.hash.slice(1);
-    return screens.includes(hash) ? hash : 'inicio';
+    // The router can show the first step even when a later step was requested.
+    const rendered = document.querySelector('#view[data-guide-screen]')?.dataset.guideScreen;
+    return screens.includes(rendered) ? rendered : undefined;
   };
   function track(event, extra = {}) {
     const screen = guide ? currentScreen() : undefined;
@@ -70,19 +71,12 @@
     let lastScreen;
     const recordScreen = () => {
       const screen = currentScreen();
-      if (screen === lastScreen) return;
+      if (!screen || screen === lastScreen) return;
       lastScreen = screen;
       track('guide_screen_view');
     };
     recordScreen();
-    window.addEventListener('hashchange', recordScreen);
     window.addEventListener('course:screen', recordScreen);
-    document.addEventListener('toggle', event => {
-      const material = event.target.dataset?.material;
-      if (event.target.open && ['pe', 'emp', 'pl', 'q10', 'eb', 'bio'].includes(material)) {
-        track('guide_material_open', { material_id: material });
-      }
-    }, true);
     document.addEventListener('play', event => {
       if (event.target.tagName !== 'VIDEO') return;
       const number = event.target.dataset.testimonial;
@@ -90,20 +84,31 @@
     }, true);
   }
   document.addEventListener('click', event => {
+    if (guide) {
+      const button = event.target.closest?.('button[data-pick-level], button[data-material]');
+      if (button) {
+        const level = button.dataset.pickLevel;
+        if (/^[ABC][12]$/.test(level)) track('guide_level_select', { course_level: level });
+        const material = button.dataset.material;
+        if (['pe', 'emp', 'pl', 'q10', 'eb', 'bio'].includes(material)
+            && button.getAttribute('aria-expanded') === 'false') {
+          track('guide_material_open', { material_id: material });
+        }
+        return;
+      }
+    }
     const link = event.target.closest?.('a[href]');
     if (!link) return;
     const target = new URL(link.href, window.location.href);
     const mode = allowedMode(link.closest('[data-course-mode]')?.dataset.courseMode)
       || allowedMode(target.hash.slice(1))
-      || (guide ? allowedMode(currentScreen().replace(/^grupos-/, '')) : undefined);
+      || (guide ? allowedMode(currentScreen()?.replace(/^grupos-/, '')) : undefined);
     const params = { course_mode: mode };
     if (target.hostname === 'wa.me' && target.pathname === '/50671784096') {
       track('whatsapp_click', params);
     } else if (target.origin === window.location.origin) {
       if (!guide && target.pathname === guidePath) track('course_details_click', params);
       if (/^\/matricula(?:\/|$)/.test(target.pathname)) track('enrollment_click', params);
-      const level = link.dataset.pickLevel;
-      if (guide && /^[ABC][12]$/.test(level)) track('guide_level_select', { course_level: level });
     }
   }, true);
 

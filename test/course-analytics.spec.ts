@@ -3,28 +3,37 @@ import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(join(__dirname, '../public/course-analytics.js'), 'utf8');
-function browser(href: string, privacy = false) {
+function browser(href: string, privacy = false, initialScreen?: string) {
   const handlers = new Map<string, (event?: any) => void>();
   const listen = (name: string, handler: (event?: any) => void) => handlers.set(name, handler);
   const prior = [{ existing: 'keep' }] as any[];
   const win = { location: new URL(href), addEventListener: listen, dataLayer: prior };
   const append = jest.fn();
+  const view = { dataset: { guideScreen: initialScreen } };
   const doc = { referrer: 'https://ref.example/private?email=sensitive', addEventListener: listen,
-    createElement: () => ({}), head: { append } };
+    querySelector: () => view, createElement: () => ({}), head: { append } };
   const run = () => runInNewContext(script, { window: win, document: doc, navigator: { globalPrivacyControl: privacy }, URL });
   const click = (target: string, mode?: string) => {
     const link = { href: target, dataset: {}, closest: () => ({ dataset: { courseMode: mode } }) };
-    handlers.get('click')?.({ target: { closest: () => link } });
+    handlers.get('click')?.({ target: { closest: (selector: string) => selector === 'a[href]' ? link : null } });
+  };
+  const button = (dataset: Record<string, string>, expanded = false) => {
+    const node = { dataset, getAttribute: () => String(expanded) };
+    handlers.get('click')?.({ target: { closest: (selector: string) => selector.startsWith('button') ? node : null } });
+  };
+  const render = (screen: string) => {
+    view.dataset.guideScreen = screen;
+    handlers.get('course:screen')?.();
   };
   const events = () => win.dataLayer.filter(args => args[0] === 'event').map(args => [args[1], args[2]]);
   run();
-  return { run, win, handlers, click, events, append, prior };
+  return { run, win, handlers, click, button, render, events, append, prior };
 }
 
 describe('course discovery measurement', () => {
   it('attributes both catalog actions by course without sending preview visits or private URL data', () => {
     const page = browser('http://127.0.0.1:4182/?email=sensitive');
-    page.click('http://127.0.0.1:4182/detalles-del-curso.html#semi-intensiva');
+    page.click('http://127.0.0.1:4182/detalles-del-curso.html', 'semi-intensiva');
     page.click('https://wa.me/50671784096?text=sensitive', 'intensiva');
     page.click('https://other.example/course', 'sensitive');
     expect(page.events().map(([name]) => name)).toEqual(['page_view', 'course_details_click', 'whatsapp_click']);
@@ -34,15 +43,34 @@ describe('course discovery measurement', () => {
     expect(page.append).not.toHaveBeenCalled();
   });
 
-  it('counts a guide visit once per document and follows changes between known steps', () => {
-    const page = browser('http://localhost/detalles-del-curso.html#grupos-regular');
+  it('counts the screen the router displayed, even when it differs from the requested step', () => {
+    const page = browser('http://localhost/detalles-del-curso.html#estudiar');
     page.run();
-    page.win.location.hash = 'opiniones';
-    page.handlers.get('course:screen')?.();
-    page.handlers.get('hashchange')?.();
-    expect(page.events().map(([name]) => name)).toEqual(['page_view', 'guide_screen_view', 'guide_screen_view']);
+    page.render('inicio'); // Level missing: the saved URL shows the level staircase.
+    page.win.location.hash = 'm-semi';
+    page.render('semi-intensiva');
+    page.win.location.hash = 'semi-intensiva';
+    page.render('semi-intensiva'); // Alternate URL for the same view.
+    page.win.location.hash = 'g-super';
+    page.render('grupos-super-intensiva');
+    page.render('grupos-super-intensiva'); // Time zone changed, no new screen.
+    page.render('programa');
+    page.render('invalid-value');
     expect(page.events().filter(([name]) => name === 'guide_screen_view').map(([, p]) => p.guide_screen))
-      .toEqual(['grupos-regular', 'opiniones']);
+      .toEqual(['inicio', 'semi-intensiva', 'grupos-super-intensiva', 'programa']);
+  });
+
+  it('observes level and shelf buttons, and counts only an opening of a known material', () => {
+    const page = browser('http://localhost/detalles-del-curso.html#inicio', false, 'inicio');
+    page.button({ pickLevel: 'B2' });
+    page.render('incluye');
+    page.button({ material: 'eb' });
+    page.button({ material: 'eb' }, true);
+    page.button({ material: 'private-input' });
+    expect(page.events().filter(([name]) => name === 'guide_level_select').map(([, p]) => p.course_level))
+      .toEqual(['B2']);
+    expect(page.events().filter(([name]) => name === 'guide_material_open').map(([, p]) => p.material_id))
+      .toEqual(['eb']);
   });
 
   it.each(['/', '/curso-portugues-online.html', '/sobre-nos.html', '/metodologia.html', '/detalles-del-curso.html'])(
