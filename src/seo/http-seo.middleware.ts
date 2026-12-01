@@ -7,6 +7,7 @@ const marketingPaths = new Set([
   '/metodologia.html',
   '/sobre-nos.html',
   '/curso-portugues-online.html',
+  '/detalles-del-curso.html',
 ]);
 
 /** Keep operational URLs out of search and consolidate public page aliases. */

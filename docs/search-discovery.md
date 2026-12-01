@@ -18,12 +18,12 @@ A home mantém o hero, os textos de venda e as modalidades aprovadas. A nova pá
 
 ## Regras de manutenção
 
-- Páginas públicas: `/`, `/curso-portugues-online.html`, `/metodologia.html`, `/sobre-nos.html`. Cada uma tem título, descrição, canonical, Open Graph e Twitter Card próprios. O sitemap lista somente essas URLs.
+- Páginas públicas: `/`, `/curso-portugues-online.html`, `/detalles-del-curso.html`, `/metodologia.html`, `/sobre-nos.html`. Cada uma tem título, descrição, canonical, Open Graph e Twitter Card próprios. O sitemap lista somente essas URLs.
 - `lastmod` representa alteração real da página; não atualizar automaticamente a cada deploy.
 - Preservar os códigos existentes de verificação do Search Console.
 - Não criar variações quase idênticas por país. Há uma página em espanhol para a região, sem versões locais inventadas ou `hreflang` apontando para páginas inexistentes.
 - Durações são aproximadas. Valores, datas de turmas, notas, endereços e credenciais não entram no schema enquanto não houver informação pública confirmada. Os pacotes particulares são totais de horas, não duração de cada aula.
-- A identidade da escola (`/#organization`) e do site (`/#website`) deve permanecer igual nas quatro páginas. O curso é identificado em `/curso-portugues-online.html#course`.
+- A identidade da escola (`/#organization`) e do site (`/#website`) deve permanecer igual nas páginas públicas. O curso é identificado em `/curso-portugues-online.html#course`.
 - `Course` é uma descrição semântica; não há promessa de carrossel ou resultado destacado. A FAQ serve às pessoas: não foi acrescentado `FAQPage` visando um recurso de rich result descontinuado.
 - `courseWorkload` descreve as horas semanais de aula (2, 4, 6 ou 10) em texto explícito, conforme o [vocabulário Schema.org](https://schema.org/courseWorkload). Não usar `PT2H` isolado para uma carga semanal nem calcular um total com base em meses aproximados. `courseMode` aceita [rótulos textuais](https://schema.org/courseMode), não apenas uma enumeração de três valores. O Google [descontinuou Course Info em 2025](https://developers.google.com/search/blog/2025/06/simplifying-search-results); esses dados não tornam o site elegível a esse recurso extinto.
 - O robots permite rastreamento público pela regra `User-agent: *`, inclusive bots de busca com IA. Não criar grupos específicos que acidentalmente ignorem as exclusões comuns. As regras de treinamento não foram alteradas.
@@ -35,7 +35,7 @@ A home mantém o hero, os textos de venda e as modalidades aprovadas. A nova pá
 
 Estas ações dependem do deploy e das contas da escola; não foram executadas pela alteração de código.
 
-1. No Search Console já utilizado pela escola, reenviar `https://www.geniusidiomas.com/sitemap.xml`. Inspecionar as quatro páginas, verificar a canonical selecionada pelo Google e solicitar indexação das páginas alteradas. Conferir também a remoção das páginas transacionais ao longo dos próximos rastreamentos.
+1. No Search Console já utilizado pela escola, reenviar `https://www.geniusidiomas.com/sitemap.xml`. Inspecionar as páginas do sitemap, verificar a canonical selecionada pelo Google e solicitar indexação das páginas alteradas. Conferir também a remoção das páginas transacionais ao longo dos próximos rastreamentos.
 2. Em **Configurações → Search generative AI**, conferir se a propriedade está incluída. O Google lançou esse controle em agosto de 2026; uma exclusão pode ser herdada de uma propriedade pai. Não alterar preferências de conta sem revisar seu efeito.
 3. Conferir em produção os redirects de `/index.html`, dos aliases de raiz com barras repetidas e do domínio sem www, o 404 de caminhos inexistentes e os `noindex`. Host com porta explícita é aceito; confirmar que o proxy preserva o hostname público real, pois `X-Forwarded-Host` não é usado para decidir redirects.
 4. Validar a página do curso no [Schema Markup Validator](https://validator.schema.org/) para vocabulário e inspecionar o HTML recebido pelo Google no Search Console. Validade semântica não equivale a elegibilidade para um recurso específico de busca.

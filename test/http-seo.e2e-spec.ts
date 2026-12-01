@@ -8,7 +8,7 @@ describe('Public page discovery and operational URL indexing', () => {
   beforeAll(async () => { app = await createTestApp(); });
   afterAll(async () => { await app.close(); });
 
-  it.each(['/', '/metodologia.html', '/sobre-nos.html', '/curso-portugues-online.html'])
+  it.each(['/', '/metodologia.html', '/sobre-nos.html', '/curso-portugues-online.html', '/detalles-del-curso.html'])
   ('serves %s as HTML without noindex on the canonical host', async (path) => {
     const response = await request(app.getHttpServer()).get(path)
       .set('Host', 'www.geniusidiomas.com').expect(200);
@@ -17,7 +17,7 @@ describe('Public page discovery and operational URL indexing', () => {
     expect(response.text).not.toMatch(/<meta\s+name="robots"[^>]*noindex/i);
   });
 
-  it.each(['/', '/index.html', '/metodologia.html', '/sobre-nos.html', '/curso-portugues-online.html'])
+  it.each(['/', '/index.html', '/metodologia.html', '/sobre-nos.html', '/curso-portugues-online.html', '/detalles-del-curso.html'])
   ('redirects only the apex marketing URL %s and preserves its exact query', async (path) => {
     const query = '?utm_source=busca&ref=curso%2Bonline&term=portugu%C3%A9s';
     const response = await request(app.getHttpServer()).get(`${path}${query}`)
