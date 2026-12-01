@@ -1,0 +1,60 @@
+.inner-header {
+  color: #fff;
+  background: #0b1c3a;
+  font: 500 14px/1.5 var(--genius-body);
+}
+.inner-header-layout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: min(calc(100% - 2 * var(--page-gutter)), 1288px);
+  min-height: 104px;
+  margin-inline: auto;
+}
+.inner-header .brand { margin-right: auto; }
+.inner-header .brand img { display: block; width: clamp(200px, 20vw, 280px); height: auto; }
+.inner-nav { display: flex; align-items: center; gap: var(--space-5); }
+.inner-header a { color: inherit; text-underline-offset: 5px; }
+.inner-nav a, .inner-header .student-link, .guide-adviser {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font: inherit;
+  letter-spacing: .025em;
+}
+.inner-nav a { text-decoration: none; }
+.inner-nav a[aria-current], .inner-header .student-link { text-decoration: underline; text-decoration-color: #c4a35a; }
+.inner-header .student-link { border-left: 1px solid rgb(255 255 255 / 25%); padding-left: var(--space-5); }
+.guide-header { position: sticky; z-index: 10; top: 0; }
+.guide-adviser { gap: var(--space-2); text-decoration: none; }
+.guide-adviser img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+.inner-header a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) {
+  .inner-nav a:hover, .guide-adviser:hover { text-decoration: underline; }
+}
+@media (max-width: 940px) {
+  .inner-header-layout, .inner-nav { gap: var(--space-4); }
+  .inner-header .student-link { padding-left: var(--space-4); }
+}
+@media (max-width: 767px) {
+  .inner-header-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-3) var(--space-1);
+    min-height: 0;
+  }
+  .inner-header .brand img { width: clamp(154px, 42vw, 200px); max-width: 100%; }
+  .inner-header .student-link { grid-area: 1 / 2; border: 0; padding: 0; justify-self: end; }
+  .inner-nav { grid-row: 2; grid-column: 1 / -1; gap: var(--space-4); flex-wrap: wrap; }
+  .inner-nav a { font-size: 13px; }
+  .guide-header .inner-nav { grid-column: 1; }
+  .guide-adviser { grid-area: 2 / 2; width: 44px; justify-content: center; justify-self: end; }
+  .guide-adviser span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 400px) {
+  .guide-header .inner-nav { gap: var(--space-2); }
+}
+@media print {
+  .guide-header { position: static; }
+}

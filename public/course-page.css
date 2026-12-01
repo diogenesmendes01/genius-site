@@ -1,4 +1,3 @@
-.course-page .inner-nav { flex-wrap: wrap; }
 .course-intro { padding-block: 24px 64px; background: var(--navy); color: var(--surface); }
 .course-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 12px; }
 .course-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -26,19 +25,13 @@
 .course-questions summary { width: 100%; min-height: 68px; justify-content: space-between; gap: 24px; padding-block: 18px; font-size: 17px; line-height: 1.5; }
 .course-questions summary .icon { transition: none; }
 .course-questions details > p { padding-block: 0 20px; padding-right: 40px; font-size: 16px; line-height: 1.65; }
-.course-page .footer-top nav { flex-wrap: wrap; }
 @media (max-width:1100px) and (min-width:768px) {
   .course-intro-layout { gap: 40px; }
   .course-intro-copy p { font-size: 16px; }
-  .course-page .inner-header-layout { gap: 20px; }
-  .course-page .inner-header .brand img { width: 200px; }
-  .course-page .inner-nav { gap: 14px; }
-  .course-page .inner-nav a { font-size: 13px; }
   .course-section-heading h2 { font-size: 44px; }
   .course-table th,.course-table td { padding: 18px; }
 }
 @media (max-width:767px) {
-  .course-page .inner-nav { gap: 20px; }
   .course-intro { padding-block: 12px 40px; }
   .course-breadcrumb { margin-bottom: 28px; }
   .course-intro-layout { grid-template-columns: 1fr; gap: 24px; }
@@ -56,7 +49,5 @@
   .course-page .final-cta .button { width: 100%; }
 }
 @media (max-width:359px) {
-  .course-page .inner-nav { gap: 14px; }
-  .course-page .inner-nav a { font-size: 12px; }
   .course-intro h1 { font-size: 42px; }
 }

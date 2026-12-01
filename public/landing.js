@@ -170,7 +170,7 @@
     });
     scheduleSticky();
   });
-  document.querySelectorAll('main [data-primary]').forEach((button) => primaryObserver.observe(button));
+  document.querySelectorAll('main [data-primary], .genius-footer').forEach((button) => primaryObserver.observe(button));
   addEventListener('scroll', scheduleSticky, { passive: true });
   addEventListener('resize', scheduleSticky, { passive: true });
   document.addEventListener('toggle', scheduleSticky, true);

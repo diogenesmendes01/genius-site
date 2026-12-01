@@ -45,6 +45,7 @@ const el = (id) => document.getElementById(id);
 
 // ─── Boot ───
 document.addEventListener('DOMContentLoaded', async () => {
+  if (window.Chart) Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
   el('year').textContent = new Date().getFullYear();
   bindEvents();
   await checkSession();

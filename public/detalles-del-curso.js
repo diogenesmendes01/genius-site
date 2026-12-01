@@ -373,21 +373,21 @@
       '<div class="dch">' +
       L2.map((x) => '<span>' + x.n + '</span>').join('') +
       '</div><div class="dtime">' +
-      times.map((x) => '<span style="white-space:nowrap">' + x + '</span>').join('<br>') +
+      times.map((x) => '<span>' + x + '</span>').join('<br>') +
       '</div>'
     );
   }
   const lvObj = () => LV.find((l) => l.k == S.lv);
   const crumbs = (a) =>
-    '<div class="crumbs">' +
+    '<nav class="crumbs" aria-label="Ruta del curso">' +
     a
       .map((x, i) =>
         i < a.length - 1
-          ? '<a href="#' + (x[1] || 'inicio') + '">' + x[0] + '</a> ›'
-          : '<span>' + x[0] + '</span>',
+          ? '<a href="#' + (x[1] || 'inicio') + '">' + x[0] + '</a>'
+          : '<span aria-current="page">' + x[0] + '</span>',
       )
       .join(' ') +
-    '</div>';
+    '</nav>';
   const BADGES =
     '<div class="badges"><span>Clases 100% online y en vivo</span><span>Profesores brasileños nativos</span><span>Profesores certificados</span><span>Certificado al terminar cada nivel</span></div>';
   const asesor =
@@ -406,7 +406,7 @@
   function inicio() {
     const cur = S.lv;
     return (
-      '<h1 style="margin-top:14px">Encuentra tu curso de portugués</h1><p class="lead">Te mostramos en pocos pasos la modalidad, lo que vas a aprender y los horarios en la hora de tu país.</p>' +
+      '<h1>Encuentra tu curso de portugués</h1><p class="lead">Te mostramos en pocos pasos la modalidad, lo que vas a aprender y los horarios en la hora de tu país.</p>' +
       BADGES +
       '<div class="step1"><span>1</span>Toca el escalón que describe tu nivel de portugués</div><div class="stair">' +
       LV.map(
@@ -424,11 +424,11 @@
           '</span><br><small>' +
           l.s +
           '</small></div><span class="go">' +
-          (cur == l.k ? 'Elegido ✓' : 'Elegir ›') +
+          (cur == l.k ? 'Elegido' : 'Elegir') +
           '</span></button>',
       ).join('') +
       '</div><div class="ground"></div>' +
-      '<div class="nose"><button class="btn alt" data-route="nivel">No sé mi nivel ›</button><span style="color:var(--mut);font-size:15px">Te mostramos cómo descubrirlo: prueba de nivel, estimación rápida o empezar desde cero. Te ubicamos en el grupo correcto.</span></div>'
+      '<div class="nose"><button class="btn alt" data-route="nivel">No sé mi nivel</button><span class="helper">Te mostramos cómo descubrirlo: prueba de nivel, estimación rápida o empezar desde cero. Te ubicamos en el grupo correcto.</span></div>'
     );
   }
   function levelChip() {
@@ -466,7 +466,7 @@
           '</button>',
       ).join('') +
       '</div>' +
-      '<button class="pc" data-course-mode="particulares" data-route="particulares"><div><h3>Clases particulares</h3><p>Profesor solo para ti, en tus horarios y con tu objetivo: niveles, conversación, empleo o Celpe-Bras.</p></div><span class="btn alt" style="color:#fff">Ver cómo funcionan ›</span></button>'
+      '<button class="pc" data-course-mode="particulares" data-route="particulares"><div><h3>Clases particulares</h3><p>Profesor solo para ti, en tus horarios y con tu objetivo: niveles, conversación, empleo o Celpe-Bras.</p></div><span class="btn alt">Ver cómo funcionan</span></button>'
     );
   }
   function modMsg(m, g) {
@@ -505,10 +505,10 @@
       any = CK.some(Boolean);
     return (
       crumbs([['Inicio', ''], ['No sé mi nivel']]) +
-      '<h1 style="margin-top:10px">¿No sabes tu nivel? Tienes 3 opciones</h1><p class="lead">No necesitas empezar obligatoriamente desde cero. Elige cómo quieres descubrir tu punto de partida.</p>' +
+      '<h1>¿No sabes tu nivel? Tienes 3 opciones</h1><p class="lead">No necesitas empezar obligatoriamente desde cero. Elige cómo quieres descubrir tu punto de partida.</p>' +
       '<div class="opt rec"><span class="badge">Recomendado</span><h2>1. Prueba de nivel con un profesor</h2><p>Es la forma más precisa. Haces una conversación y algunas preguntas con un profesor brasileño nativo; al terminar, te dice en qué nivel estás y te presenta las modalidades y los grupos de ese nivel.</p>' +
       '<div class="facts"><div class="fact"><b>15 a 25 min</b><span>de duración, en vivo</span></div><div class="fact"><b>US$ 20</b><span>costo de la prueba</span></div><div class="fact"><b>Profesor nativo</b><span>de Brasil</span></div></div>' +
-      '<a class="btn wa" style="margin-top:14px" href="' +
+      '<a class="btn wa" href="' +
       wa(
         'Hola, vi la guía de cursos de Genius. Soy de ' +
           cname() +
@@ -522,14 +522,12 @@
           !!CK[i] +
           '" data-check="' +
           i +
-          '"><span class="box">' +
-          (CK[i] ? '✓' : '') +
-          '</span><span>' +
+          '"><span class="box" aria-hidden="true"></span><span>' +
           c +
           '</span></button>',
       ).join('') +
       '</div>' +
-      '<div class="estr"><div><span style="font-size:14px;color:var(--mut)">' +
+      '<div class="estr"><div><span class="helper">' +
       (any
         ? 'Según lo que marcaste, probablemente estás en el nivel'
         : 'Sin marcar nada, tu punto de partida es') +
@@ -541,11 +539,11 @@
       e.k +
       '">Ver modalidades para ' +
       e.k +
-      ' ›</button></div>' +
-      '<p style="font-size:14px;color:var(--mut);margin:10px 0 0">Es una estimación y puede no ser 100% precisa: tu nivel real puede ser más alto, más bajo o justo este. Por eso recomendamos la prueba, pero no es obligatoria.</p></div>' +
-      '<div class="opt"><h2>3. Empezar desde cero</h2><p>Si prefieres repasar todo con calma, empiezas en el A1 con el grupo desde el inicio.</p><button class="btn alt" style="margin-top:10px" data-pick-level="A1">Empezar desde el A1 ›</button></div>' +
+      '</button></div>' +
+      '<p class="helper">Es una estimación y puede no ser 100% precisa: tu nivel real puede ser más alto, más bajo o justo este. Por eso recomendamos la prueba, pero no es obligatoria.</p></div>' +
+      '<div class="opt"><h2>3. Empezar desde cero</h2><p>Si prefieres repasar todo con calma, empiezas en el A1 con el grupo desde el inicio.</p><button class="btn alt" data-pick-level="A1">Empezar desde el A1</button></div>' +
       '<div class="sec"><h2>¿Y si entro en un nivel que no es el mío?</h2><p class="lead">No te preocupes, lo ajustamos. Si el grupo te parece muy fácil, te ofrecemos los grupos del nivel siguiente; si te parece muy difícil, te ofrecemos los del nivel anterior. Así hasta encontrar tu lugar.</p>' +
-      '<div class="adj"><div><b>B1</b><span>“Está muy fácil”</span></div><i>→</i><div><b>B2</b><span>Subes · “Muy fácil”</span></div><i>→</i><div><b>C1</b><span>Subes · “Muy difícil”</span></div><i>→</i><div class="up"><b>B2</b><span>Vuelves: ¡este es tu nivel!</span></div></div></div>'
+      '<div class="adj"><div><b>B1</b><span>“Está muy fácil”</span></div><i aria-hidden="true"></i><div><b>B2</b><span>Subes · “Muy fácil”</span></div><i aria-hidden="true"></i><div><b>C1</b><span>Subes · “Muy difícil”</span></div><i aria-hidden="true"></i><div class="up"><b>B2</b><span>Vuelves: ¡este es tu nivel!</span></div></div></div>'
     );
   }
   function modalidad(id) {
@@ -558,7 +556,7 @@
       crumbs([['Inicio', ''], ['Modalidades', 'estudiar'], [m.n]]) +
       '<div class="hero"><div><span class="x">' +
       m.x +
-      '×</span><h1 style="color:#fff;margin-top:8px">' +
+      '×</span><h1>' +
       m.n +
       '</h1><p>' +
       m.x +
@@ -583,11 +581,11 @@
       '<div class="crow">Horarios en la hora de: ' +
       csel() +
       '</div>' +
-      '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" href="' +
+      '<div class="guide-actions"><a class="btn wa" href="' +
       wa(modMsg(m)) +
       '" target="_blank" rel="noopener noreferrer">Quiero esta modalidad · ver precios</a><button class="btn alt" data-route="g-' +
       id +
-      '">Ver próximos grupos ›</button><button class="btn alt" data-route="incluye">Todo lo que incluye</button></div>' +
+      '">Ver próximos grupos</button><button class="btn alt" data-route="incluye">Todo lo que incluye</button></div>' +
       '<div class="sec"><h2>¿Cuánto portugués vas a saber?</h2><p class="lead">Con la modalidad ' +
       m.n +
       ' terminas un nivel cada ' +
@@ -629,7 +627,7 @@
           '</span>' +
           l.nm +
           (i == mine ? ' · tu punto de partida' : '') +
-          '</span><span style="font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap;margin-left:auto">' +
+          '</span><span class="curriculum-month">' +
           (i >= mine ? 'Terminas en el mes ' + String(m.pm * (i - mine + 1)).replace('.5', ',5') : '') +
           '</span></summary><div class="in"><p style="margin:0 0 6px">' +
           l.o +
@@ -673,7 +671,7 @@
     };
     return (
       crumbs([['Inicio', ''], ['Modalidades', 'estudiar'], [m.n, 'm-' + id], ['Próximos grupos']]) +
-      '<h1 style="margin-top:10px">Próximos grupos · ' +
+      '<h1>Próximos grupos · ' +
       m.n +
       '</h1>' +
       levelChip() +
@@ -709,11 +707,11 @@
     ];
     return (
       crumbs([['Inicio', ''], ['Modalidades', 'estudiar'], ['Clases particulares']]) +
-      '<h1 style="margin-top:10px">Clases particulares</h1><p class="lead">Todo se adapta a tu nivel, tus objetivos y tu agenda. Eliges el enfoque y la frecuencia; con paquetes más grandes puedes tener más clases por semana.</p>' +
+      '<h1>Clases particulares</h1><p class="lead">Todo se adapta a tu nivel, tus objetivos y tu agenda. Eliges el enfoque y la frecuencia; con paquetes más grandes puedes tener más clases por semana.</p>' +
       '<div class="grid2">' +
       it.map((x) => '<div class="card"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>').join('') +
       '</div>' +
-      '<div style="margin-top:18px"><a class="btn wa" href="' +
+      '<div class="guide-actions"><a class="btn wa" href="' +
       wa(
         'Hola, vi la guía de cursos de Genius. Me interesan las clases particulares de portugués. Soy de ' +
           cname() +
@@ -925,7 +923,7 @@
       '</b>' +
       (small ? '' : '<br><span>' + b.s + '</span>') +
       '</div><span class="tap">' +
-      (OPEN == b.id ? 'Cerrar ×' : 'Ver ›') +
+      (OPEN == b.id ? 'Cerrar' : 'Ver') +
       '</span></button>'
     );
   }
@@ -960,11 +958,11 @@
       b.p +
       '</p></div><button class="x" data-close-material="' +
       b.id +
-      '" aria-label="Cerrar">×</button></div>' +
+      '" aria-label="Cerrar"></button></div>' +
       (b.media.length
         ? '<div class="bmedia">' +
           media(b) +
-          '</div><p style="font-size:13px;color:var(--mut);margin:6px 0 0">Toca una imagen para verla en tamaño completo.</p>'
+          '</div><p class="helper">Toca una imagen para verla en tamaño completo.</p>'
         : '') +
       (b.li.length ? '<ul class="bli">' + b.li.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '') +
       (b.lib
@@ -1006,7 +1004,7 @@
     const o = B.find((b) => b.id == OPEN);
     return (
       crumbs([['Inicio', ''], ['Todo lo que incluye']]) +
-      '<h1 style="margin-top:10px">Todo lo que incluye tu curso</h1><p class="lead">Además de las clases, tienes material y plataformas para seguir practicando. Toca cada uno para verlo por dentro.</p>' +
+      '<h1>Todo lo que incluye tu curso</h1><p class="lead">Además de las clases, tienes material y plataformas para seguir practicando. Toca cada uno para verlo por dentro.</p>' +
       (o
         ? '<div class="bopen"><div class="shelf sm">' +
           B.map((b) => cover(b, true)).join('') +
@@ -1014,13 +1012,13 @@
           panel(o) +
           '</div>'
         : '<div class="shelf">' + B.map((b) => cover(b)).join('') + '</div>') +
-      '<div class="card" style="margin-top:16px"><h3>Clases en vivo</h3><p>Por Google Meet, con profesores brasileños nativos y certificado al terminar cada nivel.</p></div><div style="margin-top:18px"><button class="btn" data-route="estudiar">Elegir mi modalidad ›</button></div>'
+      '<div class="card live-course"><h3>Clases en vivo</h3><p>Por Google Meet, con profesores brasileños nativos y certificado al terminar cada nivel.</p></div><div class="guide-actions"><button class="btn" data-route="estudiar">Elegir mi modalidad</button></div>'
     );
   }
   function opiniones() {
     return (
       crumbs([['Inicio', ''], ['Opiniones']]) +
-      '<h1 style="margin-top:10px">Lo que dicen nuestros alumnos</h1>' +
+      '<h1>Lo que dicen nuestros alumnos</h1>' +
       (VID.length
         ? '<div class="vg">' +
           VID.map(
@@ -1039,9 +1037,9 @@
         : '') +
       T.map(
         (t) =>
-          '<div class="quote"><p style="font-style:italic">“' +
+          '<div class="quote"><p class="quote-text">“' +
           t.x +
-          '”</p><p style="color:var(--mut);margin-top:8px"><b>' +
+          '”</p><p class="quote-source"><b>' +
           t.n +
           '</b> · ' +
           t.m +
@@ -1072,6 +1070,7 @@
     ['particulares', ['particulares', particulares, 'particulares']],
     ['programa', ['programa', () => modalidad('regular'), 'regular']],
   ]);
+  routes.set('plan-de-estudios', routes.get('programa'));
   for (const mode of MOD) {
     const slug = modeSlug(mode.id);
     const course = [slug, () => modalidad(mode.id), slug];
@@ -1114,6 +1113,13 @@
       main.scrollIntoView({ block: 'start' });
       return;
     }
+    const footerLink = event.target.closest('.genius-footer a[href^="#"]');
+    if (footerLink && footerLink.hash === location.hash) {
+      // Activating the current screen again at the bottom should return to its title.
+      event.preventDefault();
+      render(true);
+      return;
+    }
     const button = event.target.closest('#view button');
     if (!button) return;
     const { route, pickLevel: level, check, material, closeMaterial } = button.dataset;
@@ -1130,5 +1136,16 @@
     if (link) link.href = contactUrl;
   }
   window.addEventListener('hashchange', () => render(true));
+  if (typeof ResizeObserver === 'function') {
+    const header = document.querySelector('.guide-header');
+    if (header) {
+      const updateHeaderHeight = () => {
+        const height = Math.ceil(header.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--guide-header-height', height + 'px');
+      };
+      updateHeaderHeight();
+      new ResizeObserver(updateHeaderHeight).observe(header);
+    }
+  }
   render();
 })();

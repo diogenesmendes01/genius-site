@@ -1,2 +1,3 @@
 # Stylesheet URL versions use content hashes; keep bytes stable on Windows/CI.
 public/*.css text eol=lf
+public/**/*.css text eol=lf
