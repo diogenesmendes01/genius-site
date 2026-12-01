@@ -17,10 +17,10 @@ it('opens the first step of the guide from each catalog card and keeps its direc
   }
 });
 
-function openGuide(initialHash: string, saved: Record<string, string> = {}) {
+function openGuide(initialHash: string, saved: Record<string, string> = {}, width = 1024) {
   const focusable = () => ({ focus: jest.fn(), scrollIntoView: jest.fn() });
   const main = focusable();
-  const view = { innerHTML: '', dataset: { guideScreen: '', courseMode: '' }, querySelector: focusable };
+  const view = { innerHTML: '', dataset: { guideScreen: '', courseMode: '' }, querySelector: jest.fn((_selector: string) => focusable()) };
   const elements: Record<string, unknown> = { main, view, hwa: {}, wal: {} };
   const handlers: Record<string, (event: any) => void> = {};
   let hash = initialHash;
@@ -36,7 +36,8 @@ function openGuide(initialHash: string, saved: Record<string, string> = {}) {
   const document = { getElementById: (id: string) => elements[id], addEventListener: listen };
   const store = new Map(Object.entries({ 'genius.guide.zone': 'America/Costa_Rica', ...saved }));
   const localStorage = { getItem: (key: string) => store.get(key), setItem: (key: string, value: string) => store.set(key, value) };
-  const window = { addEventListener: listen, dispatchEvent: jest.fn(), scrollTo: jest.fn(), scrollY: 0, innerWidth: 1024 };
+  const window = { addEventListener: listen, dispatchEvent: jest.fn(), scrollTo: jest.fn(), scrollY: 0, innerWidth: width,
+    matchMedia: (query: string) => ({ matches: query === '(max-width: 820px)' && width <= 820 }) };
   runInNewContext(script, { document, window, Event, location, localStorage });
 
   function click(data: string, value: string) {
@@ -105,6 +106,22 @@ it('opens, switches, and closes the original book shelf', () => {
   click('close-material', 'bio');
   expect(view.innerHTML).not.toContain('class="bpanel"');
   expect(view.innerHTML).toContain('class="shelf"');
+});
+
+it('moves focus into the stacked material and returns it to the visible cover after reading', () => {
+  const { click, view, location } = openGuide('#incluye', {}, 390);
+  const heading = { focus: jest.fn(), scrollIntoView: jest.fn() };
+  const cover = { focus: jest.fn(), scrollIntoView: jest.fn() };
+  view.querySelector.mockImplementation(selector => selector === '#material-title' ? heading : cover);
+  click('material', 'bio');
+  expect(heading.focus).toHaveBeenCalledWith({ preventScroll: true });
+  expect(heading.scrollIntoView).toHaveBeenCalledWith({ behavior: 'instant', block: 'start' });
+  expect(view.innerHTML).toContain('Volver a los materiales');
+  click('close-material', 'bio');
+  expect(view.querySelector).toHaveBeenCalledWith('[data-material="bio"]');
+  expect(cover.focus).toHaveBeenCalledWith({ preventScroll: true });
+  expect(cover.scrollIntoView).toHaveBeenCalledWith({ behavior: 'instant', block: 'nearest' });
+  expect(location.hash).toBe('#incluye');
 });
 
 it('focuses main without changing course when the skip link is activated', () => {

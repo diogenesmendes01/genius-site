@@ -232,11 +232,11 @@
     },
   ];
   const VID = [
-    { p: '/assets/guia/poster1.jpg', s: '/assets/guia/testimonio1.mp4' },
-    { p: '/assets/guia/poster2.jpg', s: '/assets/guia/testimonio2.mp4' },
-    { p: '/assets/guia/poster3.jpg', s: '/assets/guia/testimonio3.mp4' },
-    { p: '/assets/guia/poster4.jpg', s: '/assets/guia/testimonio4.mp4' },
-    { p: '/assets/guia/poster5.jpg', s: '/assets/guia/testimonio5.mp4' },
+    { p: '/assets/guia/poster1.jpg', s: '/assets/guia/testimonio1.mp4', width: 406, height: 718 },
+    { p: '/assets/guia/poster2.jpg', s: '/assets/guia/testimonio2.mp4', width: 406, height: 718 },
+    { p: '/assets/guia/poster3.jpg', s: '/assets/guia/testimonio3.mp4', width: 406, height: 718 },
+    { p: '/assets/guia/poster4.jpg', s: '/assets/guia/testimonio4.mp4', width: 406, height: 722 },
+    { p: '/assets/guia/poster5.jpg', s: '/assets/guia/testimonio5.mp4', width: 406, height: 718 },
   ];
   const DN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
     localDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -408,7 +408,8 @@
     return (
       '<h1>Encuentra tu curso de portugués</h1><p class="lead">Te mostramos en pocos pasos la modalidad, lo que vas a aprender y los horarios en la hora de tu país.</p>' +
       BADGES +
-      '<div class="step1"><span>1</span>Toca el escalón que describe tu nivel de portugués</div><div class="stair">' +
+      '<div class="level-choice"><div class="step1"><span>1</span>Toca el escalón que describe tu nivel de portugués</div>' +
+      '<button class="btn alt" data-route="nivel" aria-describedby="level-help">No sé mi nivel</button></div><div class="stair">' +
       LV.map(
         (l) =>
           '<button class="st" style="height:' +
@@ -428,7 +429,7 @@
           '</span></button>',
       ).join('') +
       '</div><div class="ground"></div>' +
-      '<div class="nose"><button class="btn alt" data-route="nivel">No sé mi nivel</button><span class="helper">Te mostramos cómo descubrirlo: prueba de nivel, estimación rápida o empezar desde cero. Te ubicamos en el grupo correcto.</span></div>'
+      '<p class="helper" id="level-help">Te mostramos cómo descubrirlo: prueba de nivel, estimación rápida o empezar desde cero. Te ubicamos en el grupo correcto.</p>'
     );
   }
   function levelChip() {
@@ -897,24 +898,25 @@
   function toggleBook(id) {
     if (!B.some((book) => book.id === id)) return;
     OPEN = OPEN === id ? null : id;
-    refresh('[data-material="' + id + '"]');
-    if (OPEN && window.innerWidth < 820) {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      view
-        .querySelector('.bpanel')
-        ?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' });
+    const stacked = window.matchMedia('(max-width: 820px)').matches;
+    const focusTarget = stacked && OPEN ? '#material-title' : '[data-material="' + id + '"]';
+    refresh(focusTarget);
+    if (stacked) {
+      view.querySelector(focusTarget)?.scrollIntoView({ behavior: 'instant', block: OPEN ? 'start' : 'nearest' });
     }
   }
   function cover(b, small) {
+    const selected = OPEN === b.id;
     return (
       '<button class="bk' +
       (small ? ' sm' : '') +
-      (OPEN == b.id ? ' on' : '') +
+      (selected ? ' on' : '') +
       '" style="background:' +
       b.c +
       '" aria-expanded="' +
-      (OPEN == b.id) +
-      '" data-material="' +
+      selected + '"' +
+      (selected ? ' aria-controls="material-panel"' : '') +
+      ' data-material="' +
       b.id +
       '"><i>' +
       b.tag +
@@ -923,7 +925,7 @@
       '</b>' +
       (small ? '' : '<br><span>' + b.s + '</span>') +
       '</div><span class="tap">' +
-      (OPEN == b.id ? 'Cerrar' : 'Ver') +
+      (selected ? 'Cerrar' : 'Ver') +
       '</span></button>'
     );
   }
@@ -950,9 +952,9 @@
     return (
       '<div class="bpanel" data-book="' +
       b.id +
-      '" style="--c:' +
+      '" id="material-panel" role="region" aria-labelledby="material-title" style="--c:' +
       b.c +
-      '"><div class="bph"><div><h2>' +
+      '"><div class="bph"><div><h2 id="material-title" tabindex="-1">' +
       b.t +
       '</h2><p>' +
       b.p +
@@ -997,7 +999,7 @@
           b.link[1] +
           '</a>'
         : '') +
-      '</div>'
+      '<button class="btn alt shelf-return" data-close-material="' + b.id + '">Volver a los materiales</button></div>'
     );
   }
   function incluye() {
@@ -1025,6 +1027,7 @@
             (v, i) =>
               '<video data-testimonial="' +
               (i + 1) +
+              '" width="' + v.width + '" height="' + v.height +
               '" controls playsinline preload="none" poster="' +
               v.p +
               '" src="' +
