@@ -4,14 +4,14 @@ import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(join(__dirname, '../public/detalles-del-curso.js'), 'utf8');
 
-it('opens the first step of the guide from each catalog card and keeps its direct contact action', () => {
+it('starts group courses at level selection and opens private lessons directly, alongside WhatsApp', () => {
   const home = readFileSync(join(__dirname, '../public/index.html'), 'utf8');
   const cards = [...home.matchAll(/<div\b[^>]*\bdata-course-mode="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)];
   expect(cards.map(card => card[1]).sort()).toEqual(['intensiva', 'particulares', 'regular', 'semi-intensiva', 'super-intensiva']);
-  for (const [, , actions] of cards) {
+  for (const [, mode, actions] of cards) {
     const links = [...actions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => new URL(match[1], 'https://www.geniusidiomas.com/'));
     expect(links.map(link => link.origin + link.pathname + link.hash)).toEqual([
-      'https://www.geniusidiomas.com/detalles-del-curso.html',
+      'https://www.geniusidiomas.com/detalles-del-curso.html' + (mode === 'particulares' ? '#particulares' : ''),
       'https://wa.me/50671784096',
     ]);
   }
