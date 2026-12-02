@@ -252,33 +252,22 @@ function animateCounter(element, target, duration = 2000) {
   const timer = setInterval(() => {
     current += increment;
     if (current >= target) {
-      element.textContent = formatStatNumber(target);
+      element.textContent = '+' + target;
       clearInterval(timer);
     } else {
-      element.textContent = formatStatNumber(Math.floor(current));
+      element.textContent = '+' + Math.floor(current);
     }
   }, 16);
-}
-
-function formatStatNumber(num) {
-  if (num >= 10000) {
-    return (num / 1000).toFixed(0) + ',000+';
-  }
-  return num.toString();
 }
 
 // Animate stats when visible
 const statsObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      const statNumbers = entry.target.querySelectorAll('.stat__number');
-      statNumbers.forEach((stat, index) => {
-        const text = stat.textContent;
-        if (text.includes('+')) {
-          const number = parseInt(text.replace(/[^0-9]/g, ''));
-          if (index === 0) animateCounter(stat, 10000); // 10,000+ Alumnos
-        }
-      });
+      const studentCount = entry.target.querySelector('.stat__number');
+      if (studentCount && studentCount.textContent.includes('+')) {
+        animateCounter(studentCount, 400);
+      }
       statsObserver.unobserve(entry.target);
     }
   });
