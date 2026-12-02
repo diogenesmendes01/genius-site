@@ -20,7 +20,8 @@ it('opens the first step of the guide from each catalog card and keeps its direc
 function openGuide(initialHash: string, saved: Record<string, string> = {}, width = 1024) {
   const focusable = () => ({ focus: jest.fn(), scrollIntoView: jest.fn() });
   const main = focusable();
-  const view = { innerHTML: '', dataset: { guideScreen: '', courseMode: '' }, querySelector: jest.fn((_selector: string) => focusable()) };
+  const view = { innerHTML: '', dataset: { guideScreen: '', courseMode: '' }, querySelector: jest.fn((_selector: string) => focusable()),
+    querySelectorAll: jest.fn((_selector: string): Array<{ open: boolean; dataset: { level: string } }> => []) };
   const elements: Record<string, unknown> = { main, view, hwa: {}, wal: {} };
   const handlers: Record<string, (event: any) => void> = {};
   let hash = initialHash;
@@ -80,6 +81,19 @@ it('asks for a level on a direct study link and keeps it after returning from a 
   expect(view.innerHTML).toContain('Tu nivel: <b>B2');
   click('route', 'inicio');
   expect(view.innerHTML).toContain('aria-pressed="true" data-pick-level="B2"');
+});
+
+it('retains the curriculum levels the reader opened or closed when changing country', () => {
+  const { view, changeZone, location } = openGuide('#programa');
+  const levels = (open: string[]) => ['A1', 'B2', 'C1'].map(level => ({ dataset: { level }, open: open.includes(level) }));
+  const initial = levels(['B2', 'C1']); // The reader closed the default A1 and opened two other levels.
+  const rendered = levels(['A1']);
+  view.querySelectorAll.mockReturnValueOnce(initial).mockReturnValueOnce(rendered);
+  changeZone('America/Sao_Paulo');
+  expect(rendered).toEqual(initial);
+  expect(location.hash).toBe('#programa');
+  expect(view.innerHTML).toContain('data-level="B2"');
+  expect(view.innerHTML).toContain('10:00 PM – 12:00 AM (día siguiente)');
 });
 
 it('keeps the same mode and group on original and public deep links', () => {

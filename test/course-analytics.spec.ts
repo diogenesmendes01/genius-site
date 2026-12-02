@@ -15,7 +15,7 @@ function browser(href: string, privacy = false, initialScreen?: string, parent?:
   const frameLoad = new Map<string, () => void>();
   const frame = { style: {}, contentWindow: { postMessage: jest.fn() }, setAttribute: jest.fn(),
     addEventListener: (name: string, cb: () => void) => frameLoad.set(name, cb) };
-  const view = { dataset: { guideScreen: initialScreen } };
+  const view = { dataset: { guideScreen: initialScreen, courseMode: undefined as string | undefined } };
   const doc = { referrer: 'https://ref.example/private?email=sensitive', addEventListener: listen,
     querySelector: () => view, createElement: (tag: string) => tag === 'iframe' ? frame : {},
     head: { append }, body: { append: appendFrame } };
@@ -29,8 +29,9 @@ function browser(href: string, privacy = false, initialScreen?: string, parent?:
     const node = { dataset, getAttribute: () => String(expanded) };
     handlers.get('click')?.({ target: { closest: (selector: string) => selector.startsWith('button') ? node : null } });
   };
-  const render = (screen: string) => {
+  const render = (screen: string, mode?: string) => {
     view.dataset.guideScreen = screen;
+    view.dataset.courseMode = mode;
     handlers.get('course:screen')?.();
   };
   const events = () => win.dataLayer.filter(args => args[0] === 'event').map(args => [args[1], args[2]]);
@@ -66,6 +67,24 @@ describe('course discovery measurement', () => {
     page.render('invalid-value');
     expect(page.events().filter(([name]) => name === 'guide_screen_view').map(([, p]) => p.guide_screen))
       .toEqual(['inicio', 'semi-intensiva', 'grupos-super-intensiva', 'programa']);
+  });
+
+  it('attributes the shared WhatsApp link to the rendered course and clears the mode on general screens', () => {
+    const page = browser('http://localhost/detalles-del-curso.html#programa');
+    const contact = 'https://wa.me/50671784096';
+    page.render('programa', 'regular');
+    page.click(contact);
+    page.render('grupos-semi-intensiva', 'semi-intensiva');
+    page.click(contact);
+    page.click(contact, 'particulares');
+    page.render('incluye');
+    page.click(contact);
+    page.render('programa', 'unrecognized-course');
+    page.click(contact);
+    const clicks = page.events().filter(([name]) => name === 'whatsapp_click');
+    expect(clicks.map(([, params]) => params.course_mode))
+      .toEqual(['regular', 'semi-intensiva', 'particulares', undefined, undefined]);
+    expect(clicks[0][1].guide_screen).toBe('programa');
   });
 
   it('observes level and shelf buttons, and counts only an opening of a known material', () => {

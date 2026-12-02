@@ -168,7 +168,7 @@
     const target = new URL(link.href, window.location.href);
     const mode = allowedMode(link.closest('[data-course-mode]')?.dataset.courseMode)
       || allowedMode(target.hash.slice(1))
-      || (guide ? allowedMode(currentScreen()?.replace(/^grupos-/, '')) : undefined);
+      || (guide ? allowedMode(document.querySelector('#view')?.dataset.courseMode) : undefined);
     const params = { course_mode: mode };
     if (target.hostname === 'wa.me' && target.pathname === '/50671784096') {
       track('whatsapp_click', params);

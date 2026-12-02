@@ -618,7 +618,7 @@
       '<div class="sec"><h2 id="plan-de-estudios" tabindex="-1">Malla curricular: lo que vas a aprender</h2><p class="lead">El contenido es el mismo en todas las modalidades; solo cambia el ritmo. Cada nivel tiene dos evaluaciones (oral y escrita), una a la mitad y otra al final. C1 y C2 incluyen Português Empresarial.</p>' +
       L.map(
         (l, i) =>
-          '<details class="' +
+          '<details data-level="' + l.k + '" class="' +
           (i < mine ? 'past' : '') +
           (i == mine ? ' mine' : '') +
           '"' +
@@ -1103,7 +1103,12 @@
   }
   function refresh(selector) {
     const y = window.scrollY;
+    const levelSelector = 'details[data-level]';
+    const levelStates = new Map(Array.from(view.querySelectorAll(levelSelector), panel => [panel.dataset.level, panel.open]));
     render();
+    for (const panel of view.querySelectorAll(levelSelector)) {
+      if (levelStates.has(panel.dataset.level)) panel.open = levelStates.get(panel.dataset.level);
+    }
     view.querySelector(selector)?.focus({ preventScroll: true });
     window.scrollTo(0, y);
   }
