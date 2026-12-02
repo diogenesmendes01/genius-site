@@ -39,6 +39,7 @@
     sendError: 'Hubo un error al enviar tus respuestas. Por favor inténtalo de nuevo.',
     thanksTitle: '¡Gracias por tu opinión!',
     thanksBody: 'Tus respuestas fueron enviadas. Cada comentario nos ayuda a hacer de Genius una mejor experiencia para ti.',
+    completedStep: 'Paso completado',
     doneTitle: 'Ya respondiste esta encuesta',
     doneBody: '¡Gracias por tu opinión! Solo se puede responder una vez por persona.',
     privacy: 'Tus respuestas se guardan de forma segura y solo el equipo de Genius puede verlas.',
@@ -171,9 +172,14 @@
         (done ? ' done' : '');
       var c = document.createElement('div');
       c.className = 'prog-circle';
-      c.textContent = done ? '✓' : (i + 1);
+      c.setAttribute('aria-hidden', 'true');
+      c.textContent = done ? '' : (i + 1);
+      st.setAttribute('role', 'group');
+      st.setAttribute('aria-label', (i + 1) + '. ' + s.label + (done ? '. ' + ui.completedStep : ''));
+      if (i === state.step && !state.submitted) st.setAttribute('aria-current', 'step');
       var l = document.createElement('div');
       l.className = 'prog-label';
+      l.setAttribute('aria-hidden', 'true');
       l.textContent = s.label;
       st.appendChild(c);
       st.appendChild(l);
@@ -431,18 +437,7 @@
     renderProgress();
 
     if (state.submitted) {
-      navRow.classList.add('hidden');
-      var thanks = document.createElement('section');
-      thanks.className = 's-card';
-      thanks.innerHTML =
-        '<div class="thanks">' +
-        '  <div class="big">🎉</div>' +
-        '  <h2></h2>' +
-        '  <p></p>' +
-        '</div>';
-      thanks.querySelector('h2').textContent = ui.thanksTitle;
-      thanks.querySelector('p').textContent = ui.thanksBody;
-      host.appendChild(thanks);
+      renderThanks(ui.thanksTitle, ui.thanksBody);
       return;
     }
 
@@ -657,17 +652,21 @@
 
   function renderDoneScreen() {
     progBar.classList.add('hidden');
+    renderThanks(ui.doneTitle, ui.doneBody);
+  }
+
+  function renderThanks(title, body) {
     navRow.classList.add('hidden');
     host.innerHTML =
       '<section class="s-card">' +
       '  <div class="thanks">' +
-      '    <div class="big">✅</div>' +
+      '    <span class="thanks-check" aria-hidden="true"><img src="/assets/icons/check.svg" width="28" height="28" alt=""></span>' +
       '    <h2></h2>' +
       '    <p></p>' +
       '  </div>' +
       '</section>';
-    host.querySelector('h2').textContent = ui.doneTitle;
-    host.querySelector('p').textContent = ui.doneBody;
+    host.querySelector('h2').textContent = title;
+    host.querySelector('p').textContent = body;
   }
 
   /* ── helpers ── */

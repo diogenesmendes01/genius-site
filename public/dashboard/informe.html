@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script src="/course-analytics.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Informe — Encuesta de Satisfacción · Genius Idiomas</title>
   <meta name="robots" content="noindex, nofollow">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/genius-type.css?v=cb3be830d0">
   <link rel="icon" href="/favicon.ico">
 
   <style>
@@ -24,28 +26,29 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Montserrat', -apple-system, sans-serif;
+      font-family: var(--genius-body);
       color: var(--navy);
       background: var(--bg);
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 16px;
+      line-height: 1.5;
     }
-    .sheet { max-width: 860px; margin: 0 auto; padding: 28px 22px 60px; background: #fff; min-height: 100vh; }
+    .sheet { max-width: 860px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-9); background: #fff; min-height: 100vh; }
 
-    .report-head { border-bottom: 3px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px; }
+    .report-head { border-bottom: 3px solid var(--gold); padding-bottom: var(--space-4); margin-bottom: var(--space-5); }
     .report-head .brand {
-      font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 0.18em;
+      font-family: var(--genius-body); font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
       font-size: 12px; color: var(--gold); margin-bottom: 6px;
     }
     .report-head h1 {
-      font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 0.05em;
-      font-size: 21px; margin-bottom: 6px;
+      font-family: var(--genius-display); font-weight: 600; letter-spacing: -.02em; line-height: 1.1;
+      font-size: clamp(28px, 4vw, 40px); margin-bottom: var(--space-2);
     }
     .report-meta { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
-    .toolbar { display: flex; gap: 8px; margin: 14px 0 20px; }
+    .toolbar { display: flex; gap: 8px; margin: var(--space-4) 0 var(--space-5); }
     .toolbar button {
-      appearance: none; cursor: pointer; font: 700 13px 'Montserrat', sans-serif;
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      appearance: none; cursor: pointer; font: 600 14px/1.5 var(--genius-body);
       color: #fff; background: var(--navy); border: 0; border-radius: 8px; padding: 10px 20px;
     }
     .toolbar button:hover { background: #1a2456; }
@@ -55,7 +58,7 @@
 
     h2 {
       font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--muted); margin: 22px 0 10px; padding-top: 14px; border-top: 1px solid var(--border);
+      color: var(--muted); margin: var(--space-5) 0 var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border);
     }
     section:first-of-type h2 { border-top: 0; padding-top: 0; }
 
@@ -119,7 +122,7 @@
     </header>
 
     <div class="toolbar">
-      <button type="button" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button type="button" onclick="window.print()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7zM16 11h1"/></svg> Imprimir / Guardar PDF</button>
     </div>
 
     <div class="status" id="statusBox">Cargando datos…</div>

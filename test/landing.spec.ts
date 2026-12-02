@@ -60,6 +60,7 @@ function setup({ width = 1280, reduced = false } = {}) {
   const sticky = new Element();
   sticky.hidden = true;
   const primary = new Element();
+  const footer = new Element();
   const anchor = new Element();
   const destination = new Element();
   const faq = new Element();
@@ -75,7 +76,7 @@ function setup({ width = 1280, reduced = false } = {}) {
     'a[href^="#"]': [anchor],
     '.faq-trigger': [faq],
     '.mobile-cta': [sticky],
-    'main [data-primary]': [primary],
+    'main [data-primary], .genius-footer': [primary, footer],
     '.hero-copy': [hero],
     '.class-visual': [image],
     '.steps-grid, .course-grid, .feature-grid': [group],
@@ -129,7 +130,7 @@ function setup({ width = 1280, reduced = false } = {}) {
   const primaryObserver = observers.find((observer) => observer.targets.has(primary))!;
   return {
     document, windowEvents, root, hero, image, cards, faq, answer, anchor,
-    destination, sticky, primary, primaryObserver, context, frames,
+    destination, sticky, primary, footer, primaryObserver, context, frames,
     scrollHeightReads, resizeCallbacks,
     motion(matches: boolean) { media.matches = matches; media.emit('change'); },
     enter(items: Element[], top = 820) {
@@ -264,6 +265,9 @@ describe('landing page browser behavior', () => {
     expect(page.scrollHeightReads).toHaveBeenCalledTimes(1);
     expect(page.sticky.hidden).toBe(false);
     page.primaryObserver.emit([{ target: page.primary, isIntersecting: true }]);
+    page.flushFrame();
+    expect(page.sticky.hidden).toBe(true);
+    page.primaryObserver.emit([{ target: page.primary, isIntersecting: false }, { target: page.footer, isIntersecting: true }]);
     page.flushFrame();
     expect(page.sticky.hidden).toBe(true);
     expect(page.scrollHeightReads).toHaveBeenCalledTimes(1);

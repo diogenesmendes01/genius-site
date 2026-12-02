@@ -5,7 +5,7 @@ import { join } from 'node:path';
 // complementing the HTTP/indexation tests and the accordion behaviour tests.
 const publicDir = join(__dirname, '../public');
 const origin = 'https://www.geniusidiomas.com';
-const pages = ['index.html', 'metodologia.html', 'sobre-nos.html', 'curso-portugues-online.html'];
+const pages = ['index.html', 'metodologia.html', 'sobre-nos.html', 'curso-portugues-online.html', 'detalles-del-curso.html'];
 const read = (file: string) => readFileSync(join(publicDir, file), 'utf8');
 const canonicalFor = (file: string) => `${origin}/${file === 'index.html' ? '' : file}`;
 const tags = (html: string, name: string) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'gi')) ?? [];

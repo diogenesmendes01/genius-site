@@ -25,6 +25,7 @@ const asesor = urlParams.get('asesor') || '';
 
 // ─── Init ───
 document.addEventListener('DOMContentLoaded', () => {
+  updateProgress(currentStep);
   loadCatalogs();
   if (trackingRef) {
     reportTrackingStatus('opened');
@@ -124,17 +125,19 @@ function showStep(step, direction) {
 function updateProgress(step) {
   for (let i = 1; i <= 5; i++) {
     const circle = document.querySelector(`.progress__circle[data-step="${i}"]`);
-    circle.classList.remove('active', 'completed');
+    const completed = i < step;
+    circle.classList.toggle('active', i === step);
+    circle.classList.toggle('completed', completed);
+    circle.textContent = completed ? '' : i;
+    circle.setAttribute('aria-hidden', 'true');
 
-    if (i < step) {
-      circle.classList.add('completed');
-      circle.innerHTML = '✓';
-    } else if (i === step) {
-      circle.classList.add('active');
-      circle.innerHTML = i;
-    } else {
-      circle.innerHTML = i;
-    }
+    const label = circle.nextElementSibling;
+    label.setAttribute('aria-hidden', 'true');
+    const item = circle.parentElement;
+    item.setAttribute('role', 'group');
+    item.setAttribute('aria-label', i + '. ' + label.textContent + (completed ? '. Paso completado' : ''));
+    if (i === step) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
   }
 
   for (let i = 1; i <= 4; i++) {
@@ -287,6 +290,7 @@ async function submitEnrollment() {
   hideError();
 
   const btn = document.getElementById('btnSubmit');
+  const idleContent = Array.from(btn.childNodes);
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> Procesando...';
 
@@ -339,7 +343,7 @@ async function submitEnrollment() {
     overlay.classList.remove('visible');
 
     btn.disabled = false;
-    btn.innerHTML = '✓ Confirmar Matrícula';
+    btn.replaceChildren(...idleContent);
 
     showError(`Error: ${err.message}. Por favor intenta de nuevo.`);
   }
@@ -356,9 +360,9 @@ function showPaymentStep(result) {
   const amount = Number(pd.amount) || 0;
 
   box.innerHTML = `
-    <div class="payment-box__icon">🎓</div>
+    <div class="payment-box__icon"><img src="/assets/icons/school.svg" width="28" height="28" alt=""></div>
     <div class="payment-box__title">¡Matrícula Exitosa!</div>
-    <p style="color:#065F46; margin-bottom:1.5rem;">
+    <p class="payment-box__message">
       Tu inscripción ha sido procesada correctamente.
     </p>
 
@@ -392,8 +396,8 @@ function showPaymentStep(result) {
       </div>
     </div>
 
-    <div style="margin-top:2rem;">
-      <p style="font-size:0.85rem; color:#6B7280;">
+    <div class="payment-box__notice">
+      <p>
         Recibirás un correo electrónico con los detalles de tu matrícula y los datos de pago.
       </p>
     </div>

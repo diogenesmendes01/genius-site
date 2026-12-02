@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script src="/course-analytics.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Encuesta de Satisfacción — Genius Academia de Lenguas</title>
   <meta name="description" content="Tu opinión nos ayuda a mejorar. Encuesta anónima para alumnos de Genius.">
@@ -10,10 +11,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/genius-type.css?v=cb3be830d0">
 
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/encuesta/encuesta.css">
+  <link rel="stylesheet" href="/encuesta/encuesta.css?v=2e6ab95af4">
+  <link rel="stylesheet" href="/genius-footer.css?v=87d8cd094c">
 </head>
 <body data-survey="alumnos">
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -57,23 +60,39 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <a class="brand" href="/" aria-label="GENIUS, inicio"><img src="/assets/LOGO GENIUS POSITIVO.png" alt="GENIUS Academia de Lenguas" width="1970" height="445" loading="lazy"></a>
-        <nav aria-label="Más información">
+  <footer class="genius-footer">
+    <div class="genius-footer__inner">
+      <div class="genius-footer__main">
+        <div class="genius-footer__identity">
+          <a class="genius-footer__brand" href="/" aria-label="GENIUS, inicio"><img src="/assets/LOGO%20GENIUS%20POSITIVO.png" alt="GENIUS Academia de Lenguas" width="1970" height="445" loading="lazy"></a>
+          <p>Academia especializada en portugués brasileño.</p>
+        </div>
+        <nav class="genius-footer__group" aria-labelledby="footer-academia">
+          <h2 id="footer-academia">La academia</h2>
           <a href="/curso-portugues-online.html">Curso de portugués</a>
           <a href="/metodologia.html">Metodología</a>
           <a href="/sobre-nos.html">Sobre Nosotros</a>
           <a href="https://geniusidiomas.q10.com/" target="_blank" rel="noopener noreferrer">Alumnos</a>
         </nav>
-        <a class="social-link" href="https://www.instagram.com/geniusacademiadelenguas/" aria-label="GENIUS en Instagram" target="_blank" rel="noopener noreferrer"><img class="icon" src="/assets/icons/brand-instagram.svg" width="24" height="24" alt=""></a>
+        <nav class="genius-footer__group" aria-labelledby="footer-guia">
+          <h2 id="footer-guia">Guía del curso</h2>
+          <a href="/detalles-del-curso.html">Inicio de la guía</a>
+          <a href="/detalles-del-curso.html#particulares">Clases particulares</a>
+          <a href="/detalles-del-curso.html#incluye">Todo lo que incluye</a>
+          <a href="/detalles-del-curso.html#opiniones">Opiniones</a>
+        </nav>
+        <div class="genius-footer__group genius-footer__contact">
+          <h2>Contacto</h2>
+          <a href="https://wa.me/50671784096?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20las%20clases%20de%20portugu%C3%A9s%20de%20GENIUS." target="_blank" rel="noopener noreferrer"><img src="/assets/icons/whatsapp.svg" width="18" height="18" alt=""><span>WhatsApp · +506 7178-4096</span></a>
+          <a href="https://www.instagram.com/geniusacademiadelenguas/" target="_blank" rel="noopener noreferrer" aria-label="GENIUS en Instagram"><img src="/assets/icons/brand-instagram.svg" width="18" height="18" alt="">Instagram</a>
+          <a href="mailto:contacto@geniusidiomas.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>contacto@geniusidiomas.com</span></a>
+        </div>
       </div>
-      <div class="footer-bottom">
-        <p>© <span id="year"></span> GENIUS Academia de Lenguas.</p>
-        <p>Academia especializada en portugués brasileño. <a href="https://wa.me/50671784096" target="_blank" rel="noopener noreferrer">WhatsApp: +506 7178-4096</a></p>
+      <div class="genius-footer__regions">
+        <h2>Clases online para América Latina</h2>
+        <p>Costa Rica · Panamá · El Salvador · Honduras · Nicaragua · Guatemala · Belize · México · Argentina · Bolivia · Brasil · Chile · Colombia · Cuba · Ecuador · Haití · Paraguay · Perú · República Dominicana · Uruguay · Venezuela</p>
       </div>
-      <p class="footer-countries">Clases online para América Latina: Costa Rica · Panamá · El Salvador · Honduras · Nicaragua · Guatemala · Belize · México · Argentina · Bolivia · Brasil · Chile · Colombia · Cuba · Ecuador · Haití · Paraguay · Perú · República Dominicana · Uruguay · Venezuela</p>
+      <p class="genius-footer__legal">© <span id="year">2026</span> GENIUS Academia de Lenguas.</p>
     </div>
   </footer>
 

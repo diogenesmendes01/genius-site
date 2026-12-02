@@ -2,23 +2,26 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script src="/course-analytics.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¡Inscripción Exitosa! — Genius Idiomas</title>
   <meta name="robots" content="noindex, follow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/matricula/matricula.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/genius-type.css?v=cb3be830d0">
+  <link rel="stylesheet" href="/matricula/matricula.css?v=1fee9cb37d">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
   <!-- Header -->
   <header class="header">
-    <div class="header__logo">G</div>
-    <div>
-      <div class="header__title">Genius Idiomas</div>
-      <div class="header__subtitle">Matrícula en Línea</div>
+    <div class="header__content">
+      <a class="header__brand" href="/" aria-label="GENIUS, inicio"><img src="/assets/LOGO%20GENIUS%20NEGATIVO.png" width="1970" height="445" alt="GENIUS Academia de Lenguas"></a>
+      <p class="header__subtitle">Matrícula en Línea</p>
     </div>
   </header>
 
@@ -26,24 +29,24 @@
   <main class="main">
     <div class="card">
       <div class="success-container">
-        <div class="success-icon">✅</div>
+        <div class="success-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></div>
         <h1 class="success-title">¡Gracias por tu inscripción!</h1>
         <p class="success-desc">
           Tu matrícula ha sido procesada exitosamente. Recibirás un correo electrónico
           con los detalles de pago y la información de tu programa.
         </p>
 
-        <div class="payment-box" style="margin-bottom: 2rem;">
-          <div class="payment-box__icon">📧</div>
+        <div class="payment-box">
+          <div class="payment-box__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
           <div class="payment-box__title">Revisa tu correo</div>
           <p class="payment-box__detail">
             Te enviamos los datos de pago y las instrucciones para completar tu inscripción.
           </p>
         </div>
 
-        <div style="text-align:left; margin-top:1.5rem;">
-          <h3 style="font-size:1rem; margin-bottom:0.75rem; color:#111827;">Próximos pasos:</h3>
-          <ol style="font-size:0.9rem; color:#6B7280; padding-left:1.25rem; line-height:2;">
+        <div class="success-next">
+          <h2>Próximos pasos</h2>
+          <ol>
             <li>Revisa tu correo electrónico para los datos de pago</li>
             <li>Realiza el pago antes de la fecha de vencimiento</li>
             <li>Una vez confirmado el pago, recibirás tu acceso al programa</li>
@@ -51,8 +54,8 @@
           </ol>
         </div>
 
-        <div style="margin-top:2rem;">
-          <a href="https://geniusidiomas.com" class="btn btn-primary" style="text-decoration:none;">
+        <div class="success-actions">
+          <a href="/" class="btn btn-primary">
             Volver al sitio web
           </a>
         </div>
@@ -62,7 +65,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    © 2026 <a href="https://geniusidiomas.com" target="_blank">Genius Idiomas</a>. Todos los derechos reservados.
+    © 2026 <a href="/">GENIUS Academia de Lenguas</a>. Todos los derechos reservados.
   </footer>
 
 </body>
