@@ -49,6 +49,13 @@ const localFile = (url: URL) => {
   return pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
 };
 
+it.each(['index.html', 'detalles-del-curso.html'])('%s uses the approved student total and leaves country coverage open', (file) => {
+  const text = visibleText(read(file));
+  expect(text).toContain('+400 estudiantes');
+  expect(text).not.toMatch(/\b(?:\d+|siete)\s+países\b/i);
+  expect(text).not.toMatch(/10[.,\s]?000\s+(?:estudiantes|alumnos)|\+130\s+activos hoy/i);
+});
+
 describe.each(pages)('search markup in %s', (file) => {
   it('exposes one Spanish page with a canonical and consistent search/share metadata', () => {
     const html = read(file);

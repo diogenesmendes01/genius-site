@@ -26,7 +26,7 @@ Os arquivos antigos `public/styles.css` e `public/script.js` permanecem disponí
 - WhatsApp: `+506 7178-4096`, com mensagem preparada para o assunto do botão. O visitante confirma o envio no WhatsApp.
 - Instagram: `https://www.instagram.com/geniusacademiadelenguas/` nas três páginas e nos dados estruturados.
 - Alunos: `https://geniusidiomas.q10.com/`.
-- Rodapé: 21 países; a prova histórica do hero permanece “Más de 10,000 estudiantes · 7 países”. A lista geográfica não altera esse dado.
+- A home e o guia usam “+400 estudiantes”. A cobertura é apresentada como América Latina, sem fixar um número de países.
 - FAQ: cinco perguntas, sem a pergunta de preparação para Celpe-Bras. Os demais conteúdos aprovados da prévia foram preservados.
 - Preços e horários são consultados com a academia; nenhum valor ou avaliação foi inventado para esta atualização.
 

@@ -20,7 +20,7 @@
 ## 🎯 VISÃO GERAL DO PROJETO
 
 ### **Objetivo**
-Criar os assets visuais (imagens, ícones, ilustrações) para uma landing page premium de captação de leads para a **GENIUS - Academia de Lenguas**, que ensina português em 7 países da América Central.
+Criar os assets visuais (imagens, ícones, ilustrações) para uma landing page premium de captação de leads para a **GENIUS - Academia de Lenguas**, que ensina português na América Latina.
 
 ### **Público-Alvo**
 - **Idade:** 18-45 anos
@@ -528,7 +528,7 @@ Estilo: Selo de qualidade
 
 **2. QUANTIDADE DE ALUNOS**
 ```
-Conteúdo: "10.000+ Alunos"
+Conteúdo: "+400 estudiantes"
 Formato: Badge/ribbons
 Cores: Azul primário + branco
 Ícone: Chapéu de formatura ou pessoas
@@ -704,7 +704,7 @@ Peso máximo: 300KB
 │         [LOGO]                     │
 │                                    │
 │   Domine Português em 2 Anos      │
-│   7 Países | Certificação Inclusa │
+│ América Latina | Certificação Inclusa │
 │                                    │
 │   [Imagem de fundo sutil]          │
 │                                    │
@@ -960,7 +960,7 @@ Importância: MÉDIA (confiança)
 │  [CTA 1]  [CTA 2]         │               │
 │                           │               │
 ├───────────────────────────────────────────┤
-│ 10k+    4.9⭐    20 anos    7 países     │ ← Proof Bar
+│ +400 estudiantes    4.9⭐    20 anos     │ ← Proof Bar
 │[logo] [logo] [logo] [logo] [logo] [logo] │
 ├───────────────────────────────────────────┤
 │        NOSSA METODOLOGIA                  │

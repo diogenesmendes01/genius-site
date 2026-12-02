@@ -65,7 +65,7 @@ export const MODALIDAD_OPTIONS = [
   'No estoy seguro/a',
 ];
 
-/** The 7 countries Genius serves + escape hatch. */
+/** Suggested survey countries, with an option for other locations. */
 export const PAIS_OPTIONS = [
   'Costa Rica',
   'Panamá',
